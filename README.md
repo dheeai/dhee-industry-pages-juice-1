@@ -10,7 +10,7 @@
 [![Design Model](https://img.shields.io/badge/Designed_with-Juice--1_(27B)-FF6812?style=for-the-badge)](https://tryjuice.ai)
 [![Video Model](https://img.shields.io/badge/Sample_Film-Seedance_2.0_(OpenRouter)-0D9488?style=for-the-badge)](https://openrouter.ai)
 [![Design System](https://img.shields.io/badge/Aesthetic-Swiss_Clinical_White-0B1220?style=for-the-badge)](#visual-system)
-[![CI Checks](https://github.com/dheeai/medtech-landing-page/actions/workflows/verify.yml/badge.svg)](https://github.com/dheeai/medtech-landing-page/actions/workflows/verify.yml)
+[![CI Checks](https://github.com/dheeai/dhee-industry-pages-juice-1/actions/workflows/verify.yml/badge.svg)](https://github.com/dheeai/dhee-industry-pages-juice-1/actions/workflows/verify.yml)
 
 <br />
 
