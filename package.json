@@ -1,0 +1,14 @@
+{
+  "name": "@dheeai/medtech-landing-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DHEE Studio — Medical Devices & Clinical Hardware white-aesthetic industry landing page",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "check": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

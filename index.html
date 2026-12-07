@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHEE Studio — Visual Explainers for Medical Devices &amp; Clinical Hardware</title>
+<link rel="icon" href="assets/dhee-logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-alabaster: #f7f8fa;
+    --bg-porcelain: #f1f5f9;
+    --ink: #0b1220;
+    --slate: #475569;
+    --rule: #e2e8f0;
+    --cobalt: #2056ff;
+    --cobalt-chip: #3263ff;
+    --cobalt-link: #1e46e0;
+    --badge-chip: #6366f5;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --col: 1148px;
+    --ease-firm: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-tab: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  .container {
+    width: 100%;
+    max-width: calc(var(--col) + 64px);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  @media (min-width: 1440px) {
+    .container {
+      max-width: var(--col);
+      padding: 0;
+    }
+  }
+
+  /* Header */
+  .site-header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .header-inner {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-link {
+    position: relative;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    padding: 4px 0;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms var(--ease-firm);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 38px;
+    padding: 0 18px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    letter-spacing: -0.1px;
+    border-radius: 0;
+    transition: transform 120ms ease, background-color 160ms ease, border-color 160ms ease;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--cobalt);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: #1a4be6;
+  }
+
+  .btn-header {
+    font-size: 12.5px;
+    line-height: 18px;
+    padding: 0 18px;
+  }
+
+  .btn-outline {
+    height: 38px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+  }
+
+  .btn-outline:hover {
+    border-color: #cbd5e1;
+    background: var(--bg-alabaster);
+  }
+
+  .arrow-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background: var(--cobalt-chip);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .arrow-chip svg {
+    width: 11px;
+    height: 11px;
+    transition: transform 160ms var(--ease-firm);
+  }
+
+  .btn-primary:hover .arrow-chip svg {
+    transform: translate(2px, -2px);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    line-height: 19px;
+    font-weight: 600;
+    color: var(--cobalt-link);
+    transition: opacity 160ms ease;
+  }
+
+  .text-link:hover {
+    opacity: 0.8;
+  }
+
+  .mono-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    color: var(--slate);
+  }
+
+  .mono-counter {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 14px;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(11, 18, 32, 0.35);
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: 68px;
+    padding-bottom: 88px;
+  }
+
+  .hero-copy {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin: 0 0 18px;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: 50px;
+    line-height: 56px;
+    font-weight: 600;
+    letter-spacing: -1.4px;
+    color: var(--ink);
+  }
+
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  .line-inner {
+    display: block;
+  }
+
+  .hero-sub {
+    margin: 20px 0 0;
+    max-width: 540px;
+    font-size: 16px;
+    line-height: 25px;
+    font-weight: 400;
+    color: var(--slate);
+  }
+
+  .hero-actions {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .hero-frame-wrap {
+    position: relative;
+    margin-top: 56px;
+  }
+
+  .hero-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-porcelain);
+    overflow: hidden;
+  }
+
+  .hero-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-frame-counter {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+  }
+
+  .hero-play-btn {
+    position: absolute;
+    left: -18px;
+    bottom: -29px;
+    width: 51px;
+    height: 51px;
+    background: var(--cobalt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(32, 86, 255, 0.24);
+    z-index: 4;
+    transition: transform 180ms var(--ease-firm), background-color 160ms ease;
+  }
+
+  .hero-play-btn:hover {
+    transform: scale(1.06);
+    background: #1a4be6;
+  }
+
+  .hero-play-btn:active {
+    transform: scale(1);
+    transition-duration: 120ms;
+  }
+
+  .hero-play-btn svg {
+    width: 14px;
+    height: 14px;
+    margin-left: 2px;
+  }
+
+  /* Bridge Band */
+  .bridge-band {
+    background: var(--bg-alabaster);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 56px 0;
+    position: relative;
+  }
+
+  .bridge-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .section-heading {
+    margin: 0;
+    font-size: 40px;
+    line-height: 46px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    color: var(--ink);
+  }
+
+  .bridge-sub {
+    margin: 18px 0 0;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--slate);
+  }
+
+  .bridge-stages {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .bridge-stage {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 19px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+
+  .bridge-link-wrap {
+    margin-top: 30px;
+  }
+
+  .compliance-callout {
+    border-left: 1px solid var(--rule);
+    padding-left: 28px;
+  }
+
+  .compliance-title {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 19px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .compliance-copy {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    line-height: 22px;
+    color: var(--slate);
+  }
+
+  /* Sections with top hairline */
+  .ruled-section {
+    padding-top: 92px;
+    padding-bottom: 92px;
+  }
+
+  .ruled-section-top {
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-sub {
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 23px;
+    color: var(--slate);
+  }
+
+  /* Workflow */
+  .workflow-section {
+    padding-top: 92px;
+    padding-bottom: 96px;
+  }
+
+  .tabs-bar {
+    position: relative;
+    margin-top: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+    gap: 24px;
+  }
+
+  .tab-btn {
+    position: relative;
+    font-size: 13.5px;
+    line-height: 19px;
+    font-weight: 500;
+    color: var(--slate);
+    padding: 2px 0;
+    transition: color 180ms ease;
+    text-align: left;
+  }
+
+  .tab-btn[aria-selected="true"] {
+    color: var(--ink);
+  }
+
+  .tab-indicator {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--cobalt);
+    transition: transform 240ms var(--ease-tab), width 240ms var(--ease-tab);
+    pointer-events: none;
+  }
+
+  .workflow-grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .workflow-card {
+    transition: opacity 220ms ease;
+  }
+
+  .workflow-card.is-dimmed {
+    opacity: 0.58;
+  }
+
+  .workflow-still-wrap {
+    margin-top: 14px;
+    height: 312px;
+    background: var(--bg-porcelain);
+    overflow: hidden;
+  }
+
+  .workflow-still-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .workflow-card-title {
+    margin: 18px 0 0;
+    font-size: 15.5px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: var(--ink);
+  }
+
+  .workflow-card-copy {
+    margin: 8px 0 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--slate);
+  }
+
+  /* Sample Concept Film */
+  .sample-section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+  .sample-frame {
+    position: relative;
+    margin-top: 56px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-porcelain);
+    overflow: hidden;
+  }
+
+  .sample-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-firm);
+  }
+
+  .sample-frame.is-playing img {
+    transform: scale(1.03);
+  }
+
+  .sample-counter {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    z-index: 2;
+  }
+
+  .sample-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(11, 18, 32, 0.08);
+    transition: background-color 200ms ease;
+    z-index: 2;
+  }
+
+  .sample-frame.is-playing .sample-play-overlay {
+    background: rgba(11, 18, 32, 0);
+  }
+
+  .sample-play-center {
+    width: 56px;
+    height: 56px;
+    background: var(--cobalt);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(32, 86, 255, 0.24);
+    transition: transform 180ms var(--ease-firm), opacity 200ms ease;
+  }
+
+  .sample-play-center:hover {
+    transform: scale(1.06);
+  }
+
+  .sample-frame.is-playing .sample-play-center {
+    opacity: 0;
+  }
+
+  .sample-frame.is-playing:hover .sample-play-center {
+    opacity: 1;
+  }
+
+  .honesty-badge {
+    position: absolute;
+    left: 18px;
+    bottom: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .badge-asterisk {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--badge-chip);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .sample-progress-row {
+    margin-top: 52px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .progress-seg {
+    height: 2px;
+    background: var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-seg-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--cobalt);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms linear;
+  }
+
+  .progress-seg.is-cobalt-default .progress-seg-fill {
+    transform: scaleX(1);
+  }
+
+  .sample-controls-bar {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .sample-controls-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .sample-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 6px 12px;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .sample-ctrl-btn:hover {
+    border-color: #cbd5e1;
+    background: var(--bg-alabaster);
+  }
+
+  .sample-timecode {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--slate);
+  }
+
+  .transcript-panel {
+    margin-top: 16px;
+    border: 1px solid var(--rule);
+    background: var(--bg-alabaster);
+    padding: 20px 24px;
+    display: none;
+  }
+
+  .transcript-panel.is-open {
+    display: block;
+  }
+
+  .transcript-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    font-size: 13.5px;
+    line-height: 22px;
+    color: var(--slate);
+    padding: 6px 0;
+  }
+
+  .transcript-row + .transcript-row {
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Before & After */
+  .compare-section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+  .compare-heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 44px;
+    font-weight: 600;
+    letter-spacing: -0.95px;
+    color: var(--ink);
+  }
+
+  .compare-grid {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .compare-panel {
+    border: 1px solid var(--rule);
+    padding: 28px;
+  }
+
+  .compare-panel-before {
+    background: var(--bg-porcelain);
+  }
+
+  .compare-panel-after {
+    background: var(--bg-alabaster);
+  }
+
+  .panel-title {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .panel-copy {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 23px;
+    color: var(--slate);
+  }
+
+  .question-tabs {
+    position: relative;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .q-tab {
+    font-size: 12.5px;
+    line-height: 18px;
+    font-weight: 500;
+    color: var(--slate);
+    transition: color 180ms ease;
+  }
+
+  .q-tab[aria-selected="true"] {
+    color: var(--ink);
+  }
+
+  .compare-answer {
+    margin: 24px 0 0;
+    font-size: 14px;
+    line-height: 23px;
+    color: var(--slate);
+  }
+
+  .compare-link-wrap {
+    margin-top: 26px;
+  }
+
+  /* Story Library */
+  .library-section {
+    padding-top: 92px;
+    padding-bottom: 96px;
+  }
+
+  .library-grid {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  .library-still-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--rule);
+    background: var(--bg-porcelain);
+    overflow: hidden;
+  }
+
+  .library-still-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 250ms var(--ease-firm);
+  }
+
+  .library-card:hover .library-still-frame img {
+    transform: scale(1.02);
+  }
+
+  .library-counter {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 2;
+  }
+
+  .library-title {
+    margin: 16px 0 0;
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .library-copy {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    line-height: 21px;
+    color: var(--slate);
+  }
+
+  .library-footer {
+    margin-top: 44px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* Production Strip */
+  .production-section {
+    background: var(--bg-alabaster);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 88px 0 92px;
+  }
+
+  .production-strip {
+    margin-top: 60px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .prod-cell {
+    position: relative;
+    padding: 22px;
+  }
+
+  .prod-cell + .prod-cell::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--rule);
+    transform-origin: top center;
+  }
+
+  .prod-title {
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .prod-copy {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--slate);
+  }
+
+  /* FAQs */
+  .faq-section {
+    padding-top: 92px;
+    padding-bottom: 96px;
+  }
+
+  .faq-group + .faq-group {
+    margin-top: 56px;
+  }
+
+  .faq-sub {
+    margin: 24px 0 0;
+    font-size: 14px;
+    line-height: 23px;
+    color: var(--slate);
+  }
+
+  .faq-list {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .faq-item {
+    border: 1px solid var(--rule);
+    background: var(--bg);
+  }
+
+  .faq-trigger {
+    width: 100%;
+    min-height: 74px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    text-align: left;
+  }
+
+  .faq-q {
+    font-size: 15.5px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: var(--ink);
+  }
+
+  .faq-plus {
+    width: 26px;
+    height: 26px;
+    color: var(--cobalt);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 220ms var(--ease-firm);
+  }
+
+  .faq-item.is-open .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    display: none;
+    padding: 0 24px 22px;
+    font-size: 14px;
+    line-height: 23px;
+    color: var(--slate);
+    max-width: 780px;
+  }
+
+  .faq-item.is-open .faq-answer {
+    display: block;
+  }
+
+  /* Closing CTA */
+  .closing-section {
+    padding-top: 96px;
+    padding-bottom: 104px;
+    text-align: center;
+  }
+
+  .closing-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .closing-heading {
+    margin: 0;
+    font-size: 36px;
+    line-height: 42px;
+    font-weight: 600;
+    letter-spacing: -0.9px;
+    color: var(--ink);
+  }
+
+  .closing-sub {
+    margin: 16px 0 0;
+    max-width: 420px;
+    font-size: 14.5px;
+    line-height: 23px;
+    color: var(--slate);
+  }
+
+  .closing-actions {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--bg-alabaster);
+    border-top: 1px solid var(--rule);
+    padding-top: 36px;
+    overflow: hidden;
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--slate);
+    flex-shrink: 0;
+  }
+
+  .footer-disclosure {
+    margin: 0;
+    max-width: 620px;
+    font-size: 11.5px;
+    line-height: 18px;
+    color: var(--slate);
+  }
+
+  .footer-wordmark-wrap {
+    margin-top: 28px;
+    overflow: hidden;
+    line-height: 0.94;
+  }
+
+  .footer-wordmark {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink);
+    font-size: clamp(88px, 24.6vw, 354px);
+    line-height: 0.94;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    user-select: none;
+    will-change: transform;
+  }
+
+  .footer-wordmark-star {
+    width: 0.78em;
+    height: 0.78em;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  /* Motion classes (applied only when JS enables .motion-ready) */
+  .motion-ready .reveal-line .line-inner {
+    transform: translateY(105%);
+    transition: transform 500ms var(--ease-firm);
+  }
+
+  .motion-ready .reveal-line.is-visible .line-inner {
+    transform: translateY(0);
+  }
+
+  .motion-ready .reveal-fade {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .motion-ready .reveal-fade.is-visible {
+    opacity: 1;
+  }
+
+  .motion-ready .reveal-curtain {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 800ms var(--ease-firm);
+  }
+
+  .motion-ready .reveal-curtain.is-visible {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .motion-ready .hero-frame img {
+    transform: scale(1.04);
+    transition: transform 1100ms var(--ease-firm);
+  }
+
+  .motion-ready .hero-frame.is-visible img {
+    transform: scale(1);
+  }
+
+  .motion-ready .hero-play-btn {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 300ms ease, transform 300ms var(--ease-firm), background-color 160ms ease;
+  }
+
+  .motion-ready .hero-play-btn.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .motion-ready .hero-play-btn.is-visible:hover {
+    transform: scale(1.06);
+  }
+
+  .motion-ready .prod-cell + .prod-cell::before {
+    transform: scaleY(0);
+    transition: transform 400ms var(--ease-firm);
+  }
+
+  .motion-ready .production-strip.is-visible .prod-cell:nth-child(2)::before { transform: scaleY(1); transition-delay: 0ms; }
+  .motion-ready .production-strip.is-visible .prod-cell:nth-child(3)::before { transform: scaleY(1); transition-delay: 60ms; }
+  .motion-ready .production-strip.is-visible .prod-cell:nth-child(4)::before { transform: scaleY(1); transition-delay: 120ms; }
+  .motion-ready .production-strip.is-visible .prod-cell:nth-child(5)::before { transform: scaleY(1); transition-delay: 180ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .motion-ready .reveal-line .line-inner,
+    .motion-ready .reveal-fade,
+    .motion-ready .reveal-curtain,
+    .motion-ready .hero-frame img,
+    .motion-ready .hero-play-btn,
+    .motion-ready .prod-cell + .prod-cell::before {
+      transform: none !important;
+      opacity: 1 !important;
+      clip-path: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .container {
+      padding: 0 32px;
+    }
+
+    .bridge-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .compliance-callout {
+      border-left: none;
+      border-top: 1px solid var(--rule);
+      padding-left: 0;
+      padding-top: 24px;
+    }
+
+    .library-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .production-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .prod-cell {
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .container {
+      padding: 0 20px;
+    }
+
+    .header-inner {
+      height: auto;
+      padding: 12px 0;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-nav {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      gap: 16px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .nav-link {
+      font-size: 12px;
+    }
+
+    .hero {
+      padding-top: 48px;
+      padding-bottom: 64px;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      line-height: 42px;
+      letter-spacing: -1px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      line-height: 23px;
+    }
+
+    .hero-frame {
+      aspect-ratio: 16 / 10;
+    }
+
+    .hero-play-btn {
+      width: 40px;
+      height: 40px;
+      left: -8px;
+      bottom: -20px;
+    }
+
+    .section-heading,
+    .compare-heading,
+    .closing-heading {
+      font-size: 30px;
+      line-height: 36px;
+      letter-spacing: -0.7px;
+    }
+
+    .workflow-section,
+    .sample-section,
+    .compare-section,
+    .library-section,
+    .production-section,
+    .faq-section,
+    .closing-section {
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+
+    .tabs-bar {
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .workflow-grid,
+    .compare-grid,
+    .library-grid,
+    .production-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .workflow-still-wrap {
+      height: 240px;
+    }
+
+    .prod-cell + .prod-cell::before {
+      display: none;
+    }
+
+    .faq-trigger {
+      min-height: 66px;
+      padding: 18px 20px;
+    }
+
+    .footer-top {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-disclosure {
+      font-size: 10.5px;
+      line-height: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="DHEE Studio Home">
+        <img class="brand-mark" src="assets/dhee-logo.png" alt="DHEE logo" width="24" height="24">
+        <span>DHEE</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#workflow" class="nav-link">Workflow</a>
+        <a href="#sample" class="nav-link">Sample Film</a>
+        <a href="#library" class="nav-link">Library</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1jRZAWKol3cIiT4khN3XhotFLi_YMKThl_3d-8tGVQglz7mt5fuhBEWcqErA_JluTYAL0r6a?gv=true" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-header">
+        <span>Book a conversation</span>
+        <span class="arrow-chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="8 7 17 7 17 16"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="hero-eyebrow reveal-fade" data-hero-delay="180">For medical device &amp; clinical hardware teams</p>
+          <h1 class="hero-title">
+            <span class="line-mask reveal-line" data-hero-delay="0"><span class="line-inner">Make complex medical devices</span></span>
+            <span class="line-mask reveal-line" data-hero-delay="80"><span class="line-inner">unmistakable.</span></span>
+          </h1>
+          <p class="hero-sub reveal-fade" data-hero-delay="260">DHEE helps Medical Devices &amp; Clinical Hardware teams show what a device does, how it fits a clinical workflow, and what to validate next—before a full demo or evaluation.</p>
+          <div class="hero-actions reveal-fade" data-hero-delay="260">
+            <a href="#sample" class="btn btn-primary">Watch sample film</a>
+            <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1jRZAWKol3cIiT4khN3XhotFLi_YMKThl_3d-8tGVQglz7mt5fuhBEWcqErA_JluTYAL0r6a?gv=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Talk through your device</a>
+          </div>
+        </div>
+
+        <div class="hero-frame-wrap">
+          <div class="hero-frame reveal-curtain" id="heroFrame">
+            <img src="assets/images/hero-device.jpg" data-img="0" alt="White-and-titanium articulated surgical imaging instrument with circular lens head and ribbed joints aimed at a translucent anatomical cross-section in luminous cleanroom studio lighting">
+            <span class="mono-counter hero-frame-counter">00 / 03</span>
+          </div>
+          <button type="button" class="hero-play-btn" id="heroPlayBtn" aria-label="Play sample concept film">
+            <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+              <path d="M7 5.2C7 4.4 7.9 3.9 8.6 4.3L19.2 11.1C19.8 11.5 19.8 12.5 19.2 12.9L8.6 19.7C7.9 20.1 7 19.6 7 18.8V5.2Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Bridge & Regulatory Clarity Band -->
+    <section class="bridge-band" id="bridge">
+      <div class="container bridge-grid">
+        <div>
+          <h2 class="section-heading">
+            <span class="line-mask reveal-line" data-scroll-reveal><span class="line-inner">Video is not the pitch. It is the bridge.</span></span>
+          </h2>
+          <p class="bridge-sub">It carries a buyer from interest to understanding to continuation.</p>
+          <div class="bridge-stages" aria-label="Buying cycle stages">
+            <span class="bridge-stage"><span class="mono-idx">01</span> Interest</span>
+            <span class="bridge-stage"><span class="mono-idx">02</span> Understanding</span>
+            <span class="bridge-stage"><span class="mono-idx">03</span> Continuation</span>
+          </div>
+          <div class="bridge-link-wrap">
+            <a href="#workflow" class="text-link">Explore the workflow</a>
+          </div>
+        </div>
+
+        <aside class="compliance-callout" aria-label="Compliance clarity">
+          <h3 class="compliance-title">Compliance clarity</h3>
+          <p class="compliance-copy">As multi-stakeholder hospital evaluations move online alongside FDA and EU MDR electronic IFU (eIFU) workflows, reviewed visual explainers give buyers immediate product clarity—while never replacing approved Instructions for Use, clinical evidence, or regulatory compliance.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Step Clinical Workflow -->
+    <section class="workflow-section" id="workflow">
+      <div class="container">
+        <h2 class="section-heading">Follow the workflow</h2>
+        <p class="section-sub">Each device is broken into clear steps: what it does, how it works, and what happens next.</p>
+
+        <div class="tabs-bar" role="tablist" aria-label="Clinical workflow steps" id="workflowTabs">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" data-step="0">01 Clinical setup &amp; prep</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-step="1">02 Inside the device</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-step="2">03 Clinical handoff &amp; next check</button>
+          <span class="tab-indicator" id="workflowIndicator" aria-hidden="true"></span>
+        </div>
+
+        <div class="workflow-grid" id="workflowGrid">
+          <article class="workflow-card" data-card="0">
+            <span class="mono-idx">01</span>
+            <div class="workflow-still-wrap reveal-curtain" data-scroll-reveal data-delay="0">
+              <img src="assets/images/workflow-01-setup.jpg" data-img="1" alt="Frontal cleanroom view of a compact brushed-aluminium diagnostic analyzer with a top-mounted sample port, status screen, and soft white LED ring on a white bench">
+            </div>
+            <h3 class="workflow-card-title">Clinical setup &amp; prep</h3>
+            <p class="workflow-card-copy">Where the system sits in the room and what enters the workflow.</p>
+          </article>
+
+          <article class="workflow-card" data-card="1">
+            <span class="mono-idx">02</span>
+            <div class="workflow-still-wrap reveal-curtain" data-scroll-reveal data-delay="90">
+              <img src="assets/images/workflow-02-inside.jpg" data-img="2" alt="Three-quarter macro of an optical diagnostic module with a dark sapphire glass window in brushed aluminium housing revealing precision circuitry and fibre-optic connectors">
+            </div>
+            <h3 class="workflow-card-title">Inside the device</h3>
+            <p class="workflow-card-copy">Making hidden mechanical, optical, or fluidic stages clear.</p>
+          </article>
+
+          <article class="workflow-card" data-card="2">
+            <span class="mono-idx">03</span>
+            <div class="workflow-still-wrap reveal-curtain" data-scroll-reveal data-delay="180">
+              <img src="assets/images/workflow-03-handoff.jpg" data-img="3" alt="Laboratory macro of a transparent multi-well fluidic cartridge with colour-coded sample ports lifted above a white automated reader deck in cool daylight">
+            </div>
+            <h3 class="workflow-card-title">Clinical handoff &amp; next check</h3>
+            <p class="workflow-card-copy">Closing on the outcome and the exact engineering or clinical question to validate next.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Sample Concept Film Showcase -->
+    <section class="sample-section ruled-section-top" id="sample">
+      <div class="container">
+        <h2 class="section-heading">See a concept film</h2>
+        <p class="section-sub">A short visual bridge from product interest to technical understanding.</p>
+
+        <div class="sample-frame" id="sampleFrame">
+          <img src="assets/images/sample-film-still.jpg" data-img="4" alt="White cylindrical point-of-care optical reader with a periwinkle-blue light ring around its sample chamber on a pale surface, with a clinician in a white coat softly blurred behind">
+          <span class="mono-counter sample-counter" id="sampleChapterCounter">01 / 03</span>
+
+          <div class="sample-play-overlay">
+            <button type="button" class="sample-play-center" id="sampleCenterPlay" aria-label="Play or pause concept film">
+              <svg id="sampleCenterIcon" viewBox="0 0 24 24" fill="#ffffff" width="16" height="16" aria-hidden="true">
+                <path d="M7 5.2C7 4.4 7.9 3.9 8.6 4.3L19.2 11.1C19.8 11.5 19.8 12.5 19.2 12.9L8.6 19.7C7.9 20.1 7 19.6 7 18.8V5.2Z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="honesty-badge">
+            <span class="badge-asterisk" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="10" height="10">
+                <line x1="12" y1="3" x2="12" y2="21"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/>
+                <line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/>
+              </svg>
+            </span>
+            <span>Illustrative AI-assisted concept · Not a real medical device or clinical claim</span>
+          </div>
+        </div>
+
+        <div class="sample-progress-row" id="sampleProgressRow" aria-label="Concept film progress">
+          <div class="progress-seg"><div class="progress-seg-fill" data-seg="0"></div></div>
+          <div class="progress-seg"><div class="progress-seg-fill" data-seg="1"></div></div>
+          <div class="progress-seg"><div class="progress-seg-fill" data-seg="2"></div></div>
+          <div class="progress-seg is-cobalt-default"><div class="progress-seg-fill" data-seg="3"></div></div>
+        </div>
+
+        <div class="sample-controls-bar">
+          <div class="sample-controls-left">
+            <button type="button" class="sample-ctrl-btn" id="sampleToggleBtn">
+              <span id="sampleToggleLabel">Play 00:45 walkthrough</span>
+            </button>
+            <span class="sample-timecode" id="sampleTimecode">00:00 / 00:45</span>
+          </div>
+          <button type="button" class="sample-ctrl-btn" id="transcriptToggleBtn" aria-expanded="false" aria-controls="transcriptPanel">
+            <span>Transcript</span>
+          </button>
+        </div>
+
+        <div class="transcript-panel" id="transcriptPanel">
+          <div class="transcript-row">
+            <span class="mono-idx">00:00</span>
+            <span>Benchtop footprint and room placement: the point-of-care optical reader sits beside the prep station with single-hand cartridge loading.</span>
+          </div>
+          <div class="transcript-row">
+            <span class="mono-idx">00:15</span>
+            <span>Inside the optical chamber: the sealed fluidic cartridge aligns beneath the sapphire window as multi-wavelength optics capture the assay signature.</span>
+          </div>
+          <div class="transcript-row">
+            <span class="mono-idx">00:32</span>
+            <span>Clinical handoff: structured output appears on the local status display and prepares the exact validation question for your biomedical engineering review.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before & After the First Reply -->
+    <section class="compare-section ruled-section-top">
+      <div class="container">
+        <h2 class="compare-heading">Before &amp; After the First Reply</h2>
+
+        <div class="compare-grid">
+          <div class="compare-panel compare-panel-before">
+            <h3 class="panel-title">The holding reply</h3>
+            <p class="panel-copy">Thanks for your enquiry. A specialist will be in touch.</p>
+          </div>
+
+          <div class="compare-panel compare-panel-after">
+            <h3 class="panel-title">With a DHEE visual bridge</h3>
+
+            <div class="question-tabs" role="tablist" aria-label="Buyer questions" id="questionTabs">
+              <button type="button" class="q-tab" role="tab" aria-selected="true" data-q="0">Clinical workflow fit</button>
+              <button type="button" class="q-tab" role="tab" aria-selected="false" data-q="1">How the system works</button>
+              <button type="button" class="q-tab" role="tab" aria-selected="false" data-q="2">Biomed &amp; staff orientation</button>
+              <span class="tab-indicator" id="questionIndicator" aria-hidden="true"></span>
+            </div>
+
+            <p class="compare-answer" id="compareAnswer">A buyer can now see where the system fits into their workflow, what it improves, and what to validate next.</p>
+
+            <div class="compare-link-wrap">
+              <a href="#workflow" class="text-link">Explore the workflow</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reusable Story Library -->
+    <section class="library-section ruled-section-top" id="library">
+      <div class="container">
+        <h2 class="section-heading">A reusable story library</h2>
+
+        <div class="library-grid">
+          <article class="library-card">
+            <div class="library-still-frame">
+              <img src="assets/images/library-01-overview.jpg" data-img="5" alt="Wide cleanroom shot of a wall-mounted titanium surgical robotics cabinet with hinged transparent inspection door, control screen, and blue status light">
+              <span class="mono-counter library-counter">01 / 04</span>
+            </div>
+            <h3 class="library-title">Product overview</h3>
+            <p class="library-copy">The system in its clinical context.</p>
+          </article>
+
+          <article class="library-card">
+            <div class="library-still-frame">
+              <img src="assets/images/library-02-workflow.jpg" data-img="6" alt="Frontal studio portrait of a compact portable clinical analyzer with dark circular optical aperture and small display on a pale grey surface">
+              <span class="mono-counter library-counter">02 / 04</span>
+            </div>
+            <h3 class="library-title">Workflow walkthrough</h3>
+            <p class="library-copy">From setup to output, step by step.</p>
+          </article>
+
+          <article class="library-card">
+            <div class="library-still-frame">
+              <img src="assets/images/library-03-feature.jpg" data-img="7" alt="Angled three-quarter macro of a polished titanium surgical instrument housing with an articulated hinge joint on a light grey-blue ground">
+              <span class="mono-counter library-counter">03 / 04</span>
+            </div>
+            <h3 class="library-title">Feature explainer</h3>
+            <p class="library-copy">One mechanism, made clear.</p>
+          </article>
+
+          <article class="library-card">
+            <div class="library-still-frame">
+              <img src="assets/images/library-04-orientation.jpg" data-img="8" alt="Close-up of a white automated laboratory workstation with circular sample port, status screen, and soft green indicator ring in bright high-key light">
+              <span class="mono-counter library-counter">04 / 04</span>
+            </div>
+            <h3 class="library-title">Staff orientation</h3>
+            <p class="library-copy">Helping teams operate with confidence.</p>
+          </article>
+        </div>
+
+        <div class="library-footer">
+          <a href="#process" class="text-link">View all formats</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DHEE Managed Production Strip -->
+    <section class="production-section" id="process">
+      <div class="container">
+        <h2 class="section-heading">DHEE Managed Production</h2>
+
+        <div class="production-strip" id="productionStrip">
+          <div class="prod-cell">
+            <span class="mono-idx">01</span>
+            <h3 class="prod-title">Source &amp; clinical brief</h3>
+            <p class="prod-copy">Device references and approved claims.</p>
+          </div>
+          <div class="prod-cell">
+            <span class="mono-idx">02</span>
+            <h3 class="prod-title">Story &amp; format plan</h3>
+            <p class="prod-copy">What the buyer needs to understand.</p>
+          </div>
+          <div class="prod-cell">
+            <span class="mono-idx">03</span>
+            <h3 class="prod-title">AI-assisted film production</h3>
+            <p class="prod-copy">Concept visuals and motion direction.</p>
+          </div>
+          <div class="prod-cell">
+            <span class="mono-idx">04</span>
+            <h3 class="prod-title">Clinical claims &amp; human QA</h3>
+            <p class="prod-copy">Accuracy and compliance review.</p>
+          </div>
+          <div class="prod-cell">
+            <span class="mono-idx">05</span>
+            <h3 class="prod-title">Deliver &amp; cutdowns</h3>
+            <p class="prod-copy">Full film and shorter decision moments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="faq-group">
+          <h2 class="section-heading">Compliance &amp; clarity</h2>
+          <p class="faq-sub">The boundaries that keep the work useful.</p>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q">Where do eIFU and video boundaries sit?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" width="18" height="18">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                DHEE visual explainers are built for pre-demo orientation, stakeholder alignment, and workflow clarity. They sit alongside—never in place of—approved Instructions for Use (IFU/eIFU), clinical evidence packages, or regulatory submissions under FDA or EU MDR.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q">How do we keep hardware accurate from approved references/CAD?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" width="18" height="18">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                Every production starts from your approved CAD views, industrial design references, and engineering review notes. Every keyframe and motion pass is checked by human producers and your technical stakeholders before final delivery.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-group">
+          <h2 class="section-heading">Formats &amp; reuse</h2>
+          <p class="faq-sub">One core story, adapted for different moments.</p>
+
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q">Can one core story adapt for sales vs onboarding?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" width="18" height="18">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                Yes. Because we structure each device around modular workflow chapters, the same approved visual assets can be delivered as a 45-second pre-demo bridge for buying committees and as focused step-by-step cutdowns for biomedical and clinical staff orientation.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q">How do we separate verified specs from illustrative assumptions?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" width="18" height="18">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                We log every claim against your approved product documentation during Step 01. Any early-stage or illustrative visualization is explicitly labelled on-frame so clinical and regulatory reviewers always know what is verified hardware versus concept storytelling.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-q">What does the DHEE managed production model involve?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" width="18" height="18">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                You provide the source references and approved clinical messaging; DHEE manages scripting, visual direction, AI-assisted film production, human QA, and final cutdown delivery—giving your team a predictable, low-friction review cycle.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing-section ruled-section-top">
+      <div class="container closing-inner">
+        <h2 class="closing-heading">Which device should we make clearer first?</h2>
+        <p class="closing-sub">Book a conversation to scope a concept film, a workflow bridge, or a reusable story library.</p>
+        <div class="closing-actions">
+          <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ1jRZAWKol3cIiT4khN3XhotFLi_YMKThl_3d-8tGVQglz7mt5fuhBEWcqErA_JluTYAL0r6a?gv=true" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span>Choose a time</span>
+            <span class="arrow-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="8 7 17 7 17 16"/>
+              </svg>
+            </span>
+          </a>
+          <a href="mailto:Gayathri@Dhee.Studio" class="btn btn-outline">Email the DHEE team</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-copy">DHEE Studio © 2026</div>
+        <p class="footer-disclosure">This website presents AI-assisted concept visuals for demonstration and storytelling purposes. These visuals are illustrative and do not constitute a real medical device, clinical claim, regulatory submission, or approved Instructions for Use (IFU/eIFU). Device hardware, clinical workflow, safety information, and regulatory compliance must be verified separately.</p>
+      </div>
+
+      <div class="footer-wordmark-wrap">
+        <div class="footer-wordmark" id="footerWordmark" aria-hidden="true">
+          <img class="footer-wordmark-star" src="assets/dhee-logo.png" alt="">
+          <span>DHEE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Hero & Scroll Entrances
+  if (!reducedMotion) {
+    document.documentElement.classList.add('motion-ready');
+
+    window.requestAnimationFrame(() => {
+      document.querySelectorAll('.hero .reveal-line, .hero .reveal-fade').forEach((el) => {
+        const delay = Number(el.getAttribute('data-hero-delay') || 0);
+        setTimeout(() => el.classList.add('is-visible'), delay);
+      });
+
+      const heroFrame = document.getElementById('heroFrame');
+      const heroPlay = document.getElementById('heroPlayBtn');
+      setTimeout(() => heroFrame && heroFrame.classList.add('is-visible'), 360);
+      setTimeout(() => heroPlay && heroPlay.classList.add('is-visible'), 1100);
+    });
+
+    const revealEls = Array.from(document.querySelectorAll('[data-scroll-reveal], #productionStrip'));
+    const revealEl = (el) => {
+      if (el.classList.contains('is-visible')) return;
+      const delay = Number(el.getAttribute('data-delay') || 0);
+      setTimeout(() => el.classList.add('is-visible'), delay);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealEl(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+
+      revealEls.forEach((el) => io.observe(el));
+
+      const checkVisibleOnScroll = () => {
+        const vh = window.innerHeight || 800;
+        revealEls.forEach((el) => {
+          if (!el.classList.contains('is-visible')) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh + 60 && rect.bottom > -60) {
+              revealEl(el);
+              io.unobserve(el);
+            }
+          }
+        });
+      };
+      window.addEventListener('scroll', checkVisibleOnScroll, { passive: true });
+      checkVisibleOnScroll();
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Footer giant wordmark subtle scroll rise over last 300px
+    const footerWordmark = document.getElementById('footerWordmark');
+    if (footerWordmark) {
+      const updateFooterWordmark = () => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const remaining = Math.max(0, maxScroll - window.scrollY);
+        const progress = Math.max(0, Math.min(1, 1 - remaining / 300));
+        const offset = (1 - progress) * 40;
+        footerWordmark.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+      };
+      updateFooterWordmark();
+      window.addEventListener('scroll', updateFooterWordmark, { passive: true });
+      window.addEventListener('resize', updateFooterWordmark, { passive: true });
+    }
+  }
+
+  // 2. Sliding underline helper
+  function moveIndicator(container, indicator, activeBtn) {
+    if (!container || !indicator || !activeBtn) return;
+    const cRect = container.getBoundingClientRect();
+    const bRect = activeBtn.getBoundingClientRect();
+    indicator.style.width = bRect.width + 'px';
+    indicator.style.transform = 'translateX(' + (bRect.left - cRect.left + container.scrollLeft) + 'px)';
+  }
+
+  // 3. Workflow Tabs
+  const workflowTabs = document.getElementById('workflowTabs');
+  const workflowIndicator = document.getElementById('workflowIndicator');
+  const workflowCards = document.querySelectorAll('#workflowGrid .workflow-card');
+  if (workflowTabs && workflowIndicator) {
+    const btns = workflowTabs.querySelectorAll('.tab-btn');
+    const setWorkflowStep = (idx) => {
+      btns.forEach((b, i) => b.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+      moveIndicator(workflowTabs, workflowIndicator, btns[idx]);
+      workflowCards.forEach((c, i) => c.classList.toggle('is-dimmed', i !== idx));
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => setWorkflowStep(i)));
+    window.addEventListener('resize', () => {
+      const active = workflowTabs.querySelector('[aria-selected="true"]');
+      moveIndicator(workflowTabs, workflowIndicator, active);
+    });
+    // Initial position (all cards crisp on load, tab 0 active)
+    moveIndicator(workflowTabs, workflowIndicator, btns[0]);
+  }
+
+  // 4. Before & After Question Tabs
+  const questionTabs = document.getElementById('questionTabs');
+  const questionIndicator = document.getElementById('questionIndicator');
+  const compareAnswer = document.getElementById('compareAnswer');
+  const qAnswers = [
+    'A buyer can now see where the system fits into their workflow, what it improves, and what to validate next.',
+    'Hidden optical, mechanical, or fluidic stages are shown in sequence so clinical engineers can verify the mechanism before scheduling a live evaluation.',
+    'Biomedical and nursing teams preview setup, cartridge loading, and routine handoffs in under a minute, cutting early orientation friction.'
+  ];
+  if (questionTabs && questionIndicator && compareAnswer) {
+    const qBtns = questionTabs.querySelectorAll('.q-tab');
+    const setQ = (idx) => {
+      qBtns.forEach((b, i) => b.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+      moveIndicator(questionTabs, questionIndicator, qBtns[idx]);
+      compareAnswer.textContent = qAnswers[idx];
+    };
+    qBtns.forEach((b, i) => b.addEventListener('click', () => setQ(i)));
+    window.addEventListener('resize', () => {
+      const active = questionTabs.querySelector('[aria-selected="true"]');
+      moveIndicator(questionTabs, questionIndicator, active);
+    });
+    moveIndicator(questionTabs, questionIndicator, qBtns[0]);
+  }
+
+  // 5. Sample Concept Film Player (00:45 simulated walkthrough)
+  const sampleFrame = document.getElementById('sampleFrame');
+  const sampleCenterPlay = document.getElementById('sampleCenterPlay');
+  const sampleCenterIcon = document.getElementById('sampleCenterIcon');
+  const sampleToggleBtn = document.getElementById('sampleToggleBtn');
+  const sampleToggleLabel = document.getElementById('sampleToggleLabel');
+  const sampleTimecode = document.getElementById('sampleTimecode');
+  const sampleChapterCounter = document.getElementById('sampleChapterCounter');
+  const segFills = document.querySelectorAll('#sampleProgressRow .progress-seg-fill');
+  const defaultCobaltSeg = document.querySelector('#sampleProgressRow .is-cobalt-default');
+
+  const DURATION = 45;
+  let playing = false;
+  let elapsed = 0;
+  let lastTick = 0;
+  let rafId = null;
+
+  const formatTime = (sec) => {
+    const s = Math.floor(sec);
+    return '00:' + String(s).padStart(2, '0');
+  };
+
+  const renderPlayer = () => {
+    if (sampleTimecode) sampleTimecode.textContent = formatTime(elapsed) + ' / 00:45';
+    const chapter = elapsed < 15 ? '01 / 03' : elapsed < 32 ? '02 / 03' : '03 / 03';
+    if (sampleChapterCounter) sampleChapterCounter.textContent = chapter;
+
+    if (defaultCobaltSeg && (playing || elapsed > 0)) {
+      defaultCobaltSeg.classList.remove('is-cobalt-default');
+    }
+
+    const segLen = DURATION / 4;
+    segFills.forEach((fill, idx) => {
+      const p = Math.max(0, Math.min(1, (elapsed - idx * segLen) / segLen));
+      fill.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    });
+  };
+
+  const tick = (now) => {
+    if (!playing) return;
+    if (!lastTick) lastTick = now;
+    const dt = (now - lastTick) / 1000;
+    lastTick = now;
+    elapsed += dt;
+    if (elapsed >= DURATION) {
+      elapsed = 0;
+      setPlaying(false);
+      return;
+    }
+    renderPlayer();
+    rafId = requestAnimationFrame(tick);
+  };
+
+  const setPlaying = (state) => {
+    playing = state;
+    if (sampleFrame) sampleFrame.classList.toggle('is-playing', playing);
+    if (sampleToggleLabel) sampleToggleLabel.textContent = playing ? 'Pause walkthrough' : 'Play 00:45 walkthrough';
+    if (sampleCenterIcon) {
+      sampleCenterIcon.innerHTML = playing
+        ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
+        : '<path d="M7 5.2C7 4.4 7.9 3.9 8.6 4.3L19.2 11.1C19.8 11.5 19.8 12.5 19.2 12.9L8.6 19.7C7.9 20.1 7 19.6 7 18.8V5.2Z"/>';
+    }
+    if (playing) {
+      lastTick = 0;
+      rafId = requestAnimationFrame(tick);
+    } else if (rafId) {
+      cancelAnimationFrame(rafId);
+    }
+  };
+
+  if (sampleCenterPlay) sampleCenterPlay.addEventListener('click', () => setPlaying(!playing));
+  if (sampleToggleBtn) sampleToggleBtn.addEventListener('click', () => setPlaying(!playing));
+
+  const heroPlayBtn = document.getElementById('heroPlayBtn');
+  if (heroPlayBtn) {
+    heroPlayBtn.addEventListener('click', () => {
+      const sampleEl = document.getElementById('sample');
+      if (sampleEl) sampleEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      if (!playing) setPlaying(true);
+    });
+  }
+
+  // Transcript toggle
+  const transcriptToggleBtn = document.getElementById('transcriptToggleBtn');
+  const transcriptPanel = document.getElementById('transcriptPanel');
+  if (transcriptToggleBtn && transcriptPanel) {
+    transcriptToggleBtn.addEventListener('click', () => {
+      const open = transcriptPanel.classList.toggle('is-open');
+      transcriptToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  // 6. FAQ Accordion
+  document.querySelectorAll('.faq-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>
