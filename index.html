@@ -559,15 +559,16 @@
     overflow: hidden;
   }
 
-  .sample-frame img {
+  .sample-frame img,
+  .sample-frame video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 600ms var(--ease-firm);
+    display: block;
   }
 
-  .sample-frame.is-playing img {
-    transform: scale(1.03);
+  .sample-progress-row {
+    cursor: pointer;
   }
 
   .sample-counter {
@@ -619,7 +620,7 @@
   .honesty-badge {
     position: absolute;
     left: 18px;
-    bottom: 14px;
+    top: 14px;
     z-index: 3;
     display: inline-flex;
     align-items: center;
@@ -1454,7 +1455,9 @@
         <p class="section-sub">A short visual bridge from product interest to technical understanding.</p>
 
         <div class="sample-frame" id="sampleFrame">
-          <img src="assets/images/sample-film-still.jpg" data-img="4" alt="White cylindrical point-of-care optical reader with a periwinkle-blue light ring around its sample chamber on a pale surface, with a clinician in a white coat softly blurred behind">
+          <video id="sampleVideo" src="assets/videos/medtech-sample-01.mp4" poster="assets/images/sample-film-still.jpg" playsinline preload="metadata" aria-label="Illustrative concept film showing a clinician loading a microfluidic cartridge into a white benchtop diagnostic analyzer">
+            <track kind="captions" src="assets/videos/medtech-sample-01.en.vtt" srclang="en" label="English" default>
+          </video>
           <span class="mono-counter sample-counter" id="sampleChapterCounter">01 / 03</span>
 
           <div class="sample-play-overlay">
@@ -1488,9 +1491,12 @@
         <div class="sample-controls-bar">
           <div class="sample-controls-left">
             <button type="button" class="sample-ctrl-btn" id="sampleToggleBtn">
-              <span id="sampleToggleLabel">Play 00:45 walkthrough</span>
+              <span id="sampleToggleLabel">Play 00:10 concept film</span>
             </button>
-            <span class="sample-timecode" id="sampleTimecode">00:00 / 00:45</span>
+            <button type="button" class="sample-ctrl-btn" id="sampleMuteBtn" aria-pressed="false">
+              <span id="sampleMuteLabel">Sound on</span>
+            </button>
+            <span class="sample-timecode" id="sampleTimecode">00:00 / 00:10</span>
           </div>
           <button type="button" class="sample-ctrl-btn" id="transcriptToggleBtn" aria-expanded="false" aria-controls="transcriptPanel">
             <span>Transcript</span>
@@ -1500,15 +1506,15 @@
         <div class="transcript-panel" id="transcriptPanel">
           <div class="transcript-row">
             <span class="mono-idx">00:00</span>
-            <span>Benchtop footprint and room placement: the point-of-care optical reader sits beside the prep station with single-hand cartridge loading.</span>
+            <span>Benchtop footprint and room placement: a clinician lowers a sealed microfluidic cartridge into the top circular bay with single-hand loading.</span>
           </div>
           <div class="transcript-row">
-            <span class="mono-idx">00:15</span>
-            <span>Inside the optical chamber: the sealed fluidic cartridge aligns beneath the sapphire window as multi-wavelength optics capture the assay signature.</span>
+            <span class="mono-idx">00:03</span>
+            <span>Optical alignment: the cobalt status ring illuminates around the chamber as the sample locks in beneath the optical reader.</span>
           </div>
           <div class="transcript-row">
-            <span class="mono-idx">00:32</span>
-            <span>Clinical handoff: structured output appears on the local status display and prepares the exact validation question for your biomedical engineering review.</span>
+            <span class="mono-idx">00:07</span>
+            <span>Clinical handoff: diagnostic curves appear on the workstation display, preparing the exact validation questions for your clinical and biomedical review.</span>
           </div>
         </div>
       </div>
@@ -1889,75 +1895,110 @@
     moveIndicator(questionTabs, questionIndicator, qBtns[0]);
   }
 
-  // 5. Sample Concept Film Player (00:45 simulated walkthrough)
+  // 5. Sample Concept Film Player (real HTML5 MP4 playback)
   const sampleFrame = document.getElementById('sampleFrame');
+  const sampleVideo = document.getElementById('sampleVideo');
   const sampleCenterPlay = document.getElementById('sampleCenterPlay');
   const sampleCenterIcon = document.getElementById('sampleCenterIcon');
   const sampleToggleBtn = document.getElementById('sampleToggleBtn');
   const sampleToggleLabel = document.getElementById('sampleToggleLabel');
+  const sampleMuteBtn = document.getElementById('sampleMuteBtn');
+  const sampleMuteLabel = document.getElementById('sampleMuteLabel');
   const sampleTimecode = document.getElementById('sampleTimecode');
   const sampleChapterCounter = document.getElementById('sampleChapterCounter');
+  const sampleProgressRow = document.getElementById('sampleProgressRow');
   const segFills = document.querySelectorAll('#sampleProgressRow .progress-seg-fill');
   const defaultCobaltSeg = document.querySelector('#sampleProgressRow .is-cobalt-default');
 
-  const DURATION = 45;
   let playing = false;
-  let elapsed = 0;
-  let lastTick = 0;
-  let rafId = null;
+  let duration = 10;
 
   const formatTime = (sec) => {
-    const s = Math.floor(sec);
-    return '00:' + String(s).padStart(2, '0');
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   };
 
   const renderPlayer = () => {
-    if (sampleTimecode) sampleTimecode.textContent = formatTime(elapsed) + ' / 00:45';
-    const chapter = elapsed < 15 ? '01 / 03' : elapsed < 32 ? '02 / 03' : '03 / 03';
+    const current = sampleVideo ? sampleVideo.currentTime : 0;
+    const total = sampleVideo && Number.isFinite(sampleVideo.duration) && sampleVideo.duration > 0 ? sampleVideo.duration : duration;
+    if (sampleTimecode) sampleTimecode.textContent = formatTime(current) + ' / ' + formatTime(total);
+    const ratio = total > 0 ? current / total : 0;
+    const chapter = ratio < 0.34 ? '01 / 03' : ratio < 0.68 ? '02 / 03' : '03 / 03';
     if (sampleChapterCounter) sampleChapterCounter.textContent = chapter;
 
-    if (defaultCobaltSeg && (playing || elapsed > 0)) {
+    if (defaultCobaltSeg && (playing || current > 0)) {
       defaultCobaltSeg.classList.remove('is-cobalt-default');
     }
 
-    const segLen = DURATION / 4;
+    const segLen = total / 4;
     segFills.forEach((fill, idx) => {
-      const p = Math.max(0, Math.min(1, (elapsed - idx * segLen) / segLen));
+      const p = segLen > 0 ? Math.max(0, Math.min(1, (current - idx * segLen) / segLen)) : 0;
       fill.style.transform = 'scaleX(' + p.toFixed(3) + ')';
     });
   };
 
-  const tick = (now) => {
-    if (!playing) return;
-    if (!lastTick) lastTick = now;
-    const dt = (now - lastTick) / 1000;
-    lastTick = now;
-    elapsed += dt;
-    if (elapsed >= DURATION) {
-      elapsed = 0;
-      setPlaying(false);
-      return;
-    }
-    renderPlayer();
-    rafId = requestAnimationFrame(tick);
-  };
-
-  const setPlaying = (state) => {
+  const syncPlayUI = (state) => {
     playing = state;
     if (sampleFrame) sampleFrame.classList.toggle('is-playing', playing);
-    if (sampleToggleLabel) sampleToggleLabel.textContent = playing ? 'Pause walkthrough' : 'Play 00:45 walkthrough';
+    if (sampleToggleLabel) sampleToggleLabel.textContent = playing ? 'Pause concept film' : 'Play ' + formatTime(duration) + ' concept film';
     if (sampleCenterIcon) {
       sampleCenterIcon.innerHTML = playing
         ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
         : '<path d="M7 5.2C7 4.4 7.9 3.9 8.6 4.3L19.2 11.1C19.8 11.5 19.8 12.5 19.2 12.9L8.6 19.7C7.9 20.1 7 19.6 7 18.8V5.2Z"/>';
     }
-    if (playing) {
-      lastTick = 0;
-      rafId = requestAnimationFrame(tick);
-    } else if (rafId) {
-      cancelAnimationFrame(rafId);
+  };
+
+  const setPlaying = (state) => {
+    if (!sampleVideo) {
+      syncPlayUI(state);
+      return;
+    }
+    if (state) {
+      if (sampleVideo.ended) sampleVideo.currentTime = 0;
+      const playPromise = sampleVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => syncPlayUI(false));
+      }
+    } else {
+      sampleVideo.pause();
     }
   };
+
+  if (sampleVideo) {
+    sampleVideo.addEventListener('loadedmetadata', () => {
+      if (Number.isFinite(sampleVideo.duration) && sampleVideo.duration > 0) {
+        duration = Math.round(sampleVideo.duration);
+      }
+      if (!playing) syncPlayUI(false);
+      renderPlayer();
+    });
+    sampleVideo.addEventListener('play', () => syncPlayUI(true));
+    sampleVideo.addEventListener('pause', () => syncPlayUI(false));
+    sampleVideo.addEventListener('timeupdate', renderPlayer);
+    sampleVideo.addEventListener('ended', () => {
+      syncPlayUI(false);
+      renderPlayer();
+    });
+  }
+
+  if (sampleMuteBtn && sampleVideo) {
+    sampleMuteBtn.addEventListener('click', () => {
+      sampleVideo.muted = !sampleVideo.muted;
+      sampleMuteBtn.setAttribute('aria-pressed', sampleVideo.muted ? 'true' : 'false');
+      if (sampleMuteLabel) sampleMuteLabel.textContent = sampleVideo.muted ? 'Muted' : 'Sound on';
+    });
+  }
+
+  if (sampleProgressRow && sampleVideo) {
+    sampleProgressRow.addEventListener('click', (e) => {
+      const rect = sampleProgressRow.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const total = Number.isFinite(sampleVideo.duration) && sampleVideo.duration > 0 ? sampleVideo.duration : duration;
+      sampleVideo.currentTime = frac * total;
+      renderPlayer();
+    });
+  }
 
   if (sampleCenterPlay) sampleCenterPlay.addEventListener('click', () => setPlaying(!playing));
   if (sampleToggleBtn) sampleToggleBtn.addEventListener('click', () => setPlaying(!playing));

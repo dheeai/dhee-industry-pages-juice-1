@@ -37,10 +37,12 @@ check(!/cdn-cgi|email-protection/i.test(html), 'Zero Cloudflare /cdn-cgi/ email-
 check(/mailto:Gayathri@Dhee\.Studio/.test(html), 'DHEE email CTA wired (Gayathri@Dhee.Studio)', 'Missing mailto:Gayathri@Dhee.Studio');
 check(/calendar\.google\.com\/calendar\/u\/0\/appointments\/schedules\//.test(html), 'DHEE booking calendar link present', 'Missing Google Calendar booking link');
 
-// 4. Local asset integrity check
-const assetMatches = [...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map((m) => m[1]);
+// 4. Local asset integrity check (src, href, and video poster)
+const assetMatches = [...html.matchAll(/(?:src|href|poster)="(assets\/[^"]+)"/g)].map((m) => m[1]);
 const uniqueAssets = [...new Set(assetMatches)];
-check(uniqueAssets.length >= 10, `Found ${uniqueAssets.length} unique local assets referenced`, `Expected >= 10 local assets, found ${uniqueAssets.length}`);
+check(uniqueAssets.length >= 12, `Found ${uniqueAssets.length} unique local assets referenced`, `Expected >= 12 local assets (logo, 9 images, mp4, vtt), found ${uniqueAssets.length}`);
+check(/<video[^>]+id="sampleVideo"[^>]+src="assets\/videos\/medtech-sample-01\.mp4"/i.test(html), 'Embedded HTML5 <video> sample film present', 'Missing embedded <video> sample film');
+check(/<track[^>]+src="assets\/videos\/medtech-sample-01\.en\.vtt"/i.test(html), 'WebVTT captions track wired', 'Missing WebVTT captions track');
 
 for (const relPath of uniqueAssets) {
   const absPath = resolve(root, relPath);
