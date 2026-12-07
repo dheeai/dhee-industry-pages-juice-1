@@ -2,9 +2,9 @@
 
 <img src="assets/dhee-logo.png" alt="DHEE Studio" width="56" height="56" />
 
-# DHEE · Industry Pages (Juice-1)
+# Dhee Studio · Industry Pages (Juice-1)
 
-**Reusable, white-aesthetic industry landing pages for DHEE Studio — ready to send directly to companies in each vertical without per-prospect personalization.**
+**Reusable, white-aesthetic B2B video production landing pages for [Dhee Studio](https://dhee.studio/) — ready to send directly to companies in each vertical without per-prospect personalization.**
 
 [![Designed with Juice-1](https://img.shields.io/badge/Designed_with-Juice--1_(27B)-FF6812?style=for-the-badge)](https://tryjuice.ai)
 [![Sample Films](https://img.shields.io/badge/Sample_Films-Seedance_2.0_(OpenRouter)-0D9488?style=for-the-badge)](https://openrouter.ai)
@@ -17,7 +17,7 @@
 
 ## Live Industry Routes
 
-Every vertical ships with its own self-contained photography, official DHEE branding, interactive buyer-question controls, honest regulatory/IP boundaries, and an embedded 10s 720p narrated concept film + WebVTT captions.
+Every vertical ships with its own self-contained photography, official Dhee Studio branding, interactive buyer-question controls, a 3-way Studio Positioning matrix (`Self-serve AI` vs. `Traditional agency` vs. `Dhee Studio`), Calendly attribution CTAs (`?industry=<vertical>&usecase=explainer`), full Schema.org JSON-LD (`Organization`, `Service`, `BreadcrumbList`, `VideoObject`, `FAQPage`), and an embedded 10s 720p narrated concept film + WebVTT captions.
 
 | Vertical | Live Route | Concept Film | Preview |
 | :--- | :--- | :--- | :--- |

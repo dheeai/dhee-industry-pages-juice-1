@@ -44,21 +44,41 @@ for (const v of verticals) {
 
   const html = readFileSync(htmlPath, 'utf8');
 
-  // 1. Document & metadata
+  // 1. Document, SEO & GEO metadata
   check(/^<!DOCTYPE html>/i.test(html.trim()), `${tag} Valid HTML5 doctype`, `${tag} Missing <!DOCTYPE html>`);
-  check(/<title>[^<]+<\/title>/i.test(html), `${tag} Document <title> present`, `${tag} Missing <title>`);
+  check(/<title>[^<]+Dhee Studio<\/title>/i.test(html), `${tag} Standardized Dhee Studio <title> present`, `${tag} Missing standardized Dhee Studio <title>`);
+  check(/<meta[^>]+name="description"[^>]+content="[^"]{40,}"/i.test(html), `${tag} Meta description present`, `${tag} Missing meta description`);
+  check(/<link[^>]+rel="canonical"[^>]+href="https:\/\/[^"]+"/i.test(html), `${tag} Canonical link present`, `${tag} Missing canonical link`);
+  check(/<meta[^>]+property="og:image"[^>]+content="https:\/\/[^"]+\.(?:jpg|png)"/i.test(html), `${tag} Raster og:image present`, `${tag} Missing raster og:image`);
   check(/<meta[^>]+name="viewport"/i.test(html), `${tag} Responsive viewport meta present`, `${tag} Missing viewport meta`);
-  check(/<link[^>]+rel="icon"[^>]+href="(?:\.\.\/)?assets\/dhee-logo\.png"/i.test(html), `${tag} Favicon wired to DHEE logo`, `${tag} Missing DHEE logo favicon`);
+  check(/<link[^>]+rel="icon"[^>]+href="(?:\.\.\/)?assets\/dhee-logo\.png"/i.test(html), `${tag} Favicon wired to Dhee Studio logo`, `${tag} Missing Dhee Studio logo favicon`);
   const h1Count = (html.match(/<h1\b/gi) || []).length;
   check(h1Count === 1, `${tag} Single semantic <h1> heading`, `${tag} Expected 1 <h1>, found ${h1Count}`);
 
-  // 2. Cleanliness
+  // 1b. Schema.org JSON-LD validation
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+  check(Boolean(ldMatch), `${tag} Schema.org JSON-LD script present`, `${tag} Missing application/ld+json block`);
+  if (ldMatch) {
+    try {
+      const ld = JSON.parse(ldMatch[1]);
+      const types = new Set((ld['@graph'] || []).map((n) => n['@type']));
+      for (const reqType of ['Organization', 'Service', 'BreadcrumbList', 'VideoObject', 'FAQPage']) {
+        check(types.has(reqType), `${tag} JSON-LD includes ${reqType}`, `${tag} JSON-LD missing ${reqType}`);
+      }
+    } catch (err) {
+      check(false, '', `${tag} Invalid JSON-LD syntax: ${err.message}`);
+    }
+  }
+
+  // 2. Cleanliness & Studio Positioning
   check(!/images\.tryjuice\.ai/i.test(html), `${tag} Zero external tryjuice image URLs`, `${tag} Found unbundled images.tryjuice.ai URL`);
   check(!/cdn-cgi|email-protection/i.test(html), `${tag} Zero Cloudflare /cdn-cgi/ email artifacts`, `${tag} Found leftover /cdn-cgi/ artifact`);
+  check(/<table class="positioning-table">/i.test(html), `${tag} 3-way Studio Positioning table present`, `${tag} Missing 3-way positioning table`);
 
-  // 3. CTAs
-  check(/mailto:Gayathri@Dhee\.Studio/.test(html), `${tag} DHEE email CTA wired`, `${tag} Missing mailto:Gayathri@Dhee.Studio`);
-  check(/calendar\.google\.com\/calendar\/u\/0\/appointments\/schedules\//.test(html), `${tag} DHEE booking calendar link present`, `${tag} Missing Google Calendar booking link`);
+  // 3. CTAs & dhee.studio links
+  check(/mailto:Gayathri@Dhee\.Studio/.test(html), `${tag} Dhee Studio email CTA wired`, `${tag} Missing mailto:Gayathri@Dhee.Studio`);
+  check(html.includes(`https://calendly.com/dhee-ai/30min?industry=${v.name}`), `${tag} Calendly attribution CTA wired (?industry=${v.name})`, `${tag} Missing Calendly attribution URL for ${v.name}`);
+  check(/href="https:\/\/dhee\.studio\/"/.test(html), `${tag} Links back to https://dhee.studio/`, `${tag} Missing link to https://dhee.studio/`);
 
   // 4. Embedded HTML5 video & captions
   check(html.includes(`src="${v.videoSrc}"`), `${tag} Embedded HTML5 <video> wired (${v.videoSrc})`, `${tag} Missing video ${v.videoSrc}`);
@@ -75,8 +95,8 @@ for (const v of verticals) {
     check(ok, `${tag} Asset verified: ${relPath} (${ok ? statSync(absPath).size : 0} bytes)`, `${tag} Missing or empty asset: ${relPath}`);
   }
 
-  // 6. Inline JS syntax validation
-  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+  // 6. Inline JS syntax validation (ignore JSON-LD script blocks)
+  const scripts = [...html.matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/gi)];
   check(scripts.length > 0, `${tag} Found ${scripts.length} inline script block(s)`, `${tag} Missing inline <script>`);
   scripts.forEach((match, idx) => {
     const code = match[1].trim();
